@@ -1,0 +1,21 @@
+name: ${LOCALMARKET_PROJECT:?Set LOCALMARKET_PROJECT to a unique local project name}
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    cpus: 2
+    mem_limit: 768m
+    memswap_limit: 768m
+    ports:
+      - "127.0.0.1:${LOCALMARKET_PORT:?Set LOCALMARKET_PORT to an available local port}:80"
+    volumes:
+      - database:/var/lib/postgresql/16/main
+      - uploads:/var/lib/localmarket/uploads
+      - sessions:/var/lib/localmarket/sessions
+    restart: unless-stopped
+
+volumes:
+  database:
+  uploads:
+  sessions:
