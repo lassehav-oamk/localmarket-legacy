@@ -1,6 +1,51 @@
 <?php
 declare(strict_types=1);
 
+/** Call once at the start of a page with its fixed route. */
+function diagnostics_start(string $endpoint): void
+{
+    if (getenv('LOCALMARKET_DIAGNOSTICS', true) !== '1') {
+        return;
+    }
+
+    global $diagnostics;
+    $diagnostics = [
+        'correlation_id' => bin2hex(random_bytes(16)),
+        'endpoint' => $endpoint,
+        'query_count' => 0,
+        'db_elapsed_ms' => 0.0,
+        'rows' => 0,
+        'response_bytes' => 0,
+    ];
+
+    // Count body bytes in chunks, without retaining a copy of the response.
+    ob_start(static function (string $body, int $phase) use (&$diagnostics): string {
+        if (!($phase & PHP_OUTPUT_HANDLER_CLEAN) && ($_SERVER['REQUEST_METHOD'] ?? '') !== 'HEAD') {
+            $diagnostics['response_bytes'] += strlen($body);
+        }
+        if ($phase & PHP_OUTPUT_HANDLER_FINAL) {
+            file_put_contents('/var/log/localmarket/diagnostics.jsonl',
+                diagnostics_format_event($diagnostics), FILE_APPEND | LOCK_EX);
+        }
+        return $body;
+    }, 8192);
+}
+
+/** Record aggregate database work only, never the SQL or its parameters. */
+function diagnostics_query(PDO $db, string $sql, array $params = []): PDOStatement
+{
+    global $diagnostics;
+    $start = hrtime(true);
+    $statement = $db->prepare($sql);
+    $statement->execute($params);
+    if (isset($diagnostics)) {
+        $diagnostics['query_count']++;
+        $diagnostics['db_elapsed_ms'] += (hrtime(true) - $start) / 1e6;
+        $diagnostics['rows'] += $statement->rowCount();
+    }
+    return $statement;
+}
+
 /** Format a restricted diagnostic event as a single JSON line. */
 function diagnostics_format_event(array $fields): string
 {

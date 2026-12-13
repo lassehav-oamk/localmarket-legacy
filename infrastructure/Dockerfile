@@ -15,6 +15,12 @@ RUN apt-get update \
     && chmod 0700 /var/lib/localmarket/uploads /var/lib/localmarket/sessions \
     && chown postgres:postgres /var/run/postgresql
 
+# Keep request data and PHP error messages out of Apache logs.
+RUN a2disconf other-vhosts-access-log \
+    && printf '%s\n' 'ErrorLogFormat "[%t] [%m:%l] [pid %P] %E"' > /etc/apache2/conf-enabled/localmarket-errors.conf \
+    && printf '%s\n' 'display_errors = Off' 'log_errors = On' 'zend.exception_ignore_args = On' >> /etc/php/8.3/apache2/conf.d/99-localmarket.ini \
+    && install -d -o www-data -g www-data -m 0700 /var/log/localmarket
+
 COPY public/ /var/www/localmarket/public/
 COPY src/ /var/www/localmarket/src/
 COPY infrastructure/supervisord.conf /etc/supervisor/conf.d/localmarket.conf

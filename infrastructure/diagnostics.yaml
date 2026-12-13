@@ -1,0 +1,9 @@
+services:
+  app:
+    environment:
+      LOCALMARKET_DIAGNOSTICS: '1'
+    volumes:
+      - logs:/var/log/localmarket
+
+volumes:
+  logs:
