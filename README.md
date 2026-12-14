@@ -26,13 +26,23 @@ docker compose -f infrastructure/compose.yaml ps
 
 Kontin terveystarkistuksen pitäisi näyttää tilaksi `healthy`. Tarkista myös osoite <http://127.0.0.1:8080/health.php>; sen vastaus on `{"ok":true}`. Jos valitsit toisen portin, käytä sitä osoitteessa. Palvelin kuuntelee vain paikallisessa osoitteessa. Apache, PHP ja PostgreSQL toimivat samassa kontissa, jolle on asetettu kahden suorittimen ja 768 MiB:n muistiraja.
 
-## Käyttäjätilit
+## Tietokanta ja ilmoitukset
 
 Alusta uuden paikallisen ympäristön tietokanta kerran, kun kontti on käynnissä ja terveystarkistus on onnistunut.
 
 ```sh
 docker compose -f infrastructure/compose.yaml exec --user root app /opt/localmarket/infrastructure/provision-db.sh
 ```
+
+Jos haluat kokeilla hakua esimerkki-ilmoituksilla, lataa esimerkkitiedot heti alustuksen jälkeen ennen ensimmäisen käyttäjätilin luomista. Komento toimii vain tyhjässä tietokannassa.
+
+```sh
+docker compose -f infrastructure/compose.yaml exec -T --user postgres app sh -c 'php /opt/localmarket/database/seed.php 42 small 2026-01-01T00:00:00Z | psql -X -v ON_ERROR_STOP=1 -d localmarket'
+```
+
+Voit selata ilmoituksia kirjautumatta osoitteessa <http://127.0.0.1:8080/index.php>. Anna hintarajat euroina. Jos valitset kaupungin ja jätät säteen tyhjäksi, haku näyttää vain kyseisen kaupungin ilmoitukset. Samoja esimerkkikuvia käytetään useissa ilmoituksissa.
+
+## Käyttäjätilit
 
 Avaa <http://127.0.0.1:8080/register.php> ja luo kokeilua varten tili keksityillä tiedoilla. Käytä erillistä testisalasanaa. Kirjaudu sisään osoitteessa <http://127.0.0.1:8080/login.php>. Omassa profiilissa näet tilisi tiedot ja voit kirjautua ulos. Istunto vanhenee 30 minuutin käyttämättömyyden jälkeen. Viisi epäonnistunutta kirjautumista samasta IP-osoitteesta samalle tilille rajoittaa uusia yrityksiä viiden minuutin ajan.
 
