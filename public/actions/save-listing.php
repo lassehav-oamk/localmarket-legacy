@@ -22,6 +22,7 @@ $title = preg_replace('/\A\s+|(?<!\s)\s+\z/u', '', $title);
 if ($title === null || $title === '' || mb_strlen($title) > 120) {
     listing_error(400, 'Otsikossa tulee olla 1–120 merkkiä.');
 }
+$description = str_replace(["\r\n", "\r"], "\n", $description);
 if (mb_strlen($description) > 4000) {
     listing_error(400, 'Kuvauksessa saa olla enintään 4 000 merkkiä.');
 }
