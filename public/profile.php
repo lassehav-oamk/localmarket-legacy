@@ -26,6 +26,7 @@ account_header('Oma profiili');
     <dt>Sähköposti</dt>
     <dd><?= account_escape($user['email']) ?></dd>
 </dl>
+<p><a href="/my-listings.php">Omat ilmoitukset</a></p>
 <form method="post" action="/actions/logout.php">
     <input type="hidden" name="csrf_token" value="<?= $token ?>">
     <button type="submit">Kirjaudu ulos</button>

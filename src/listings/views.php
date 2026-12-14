@@ -49,7 +49,7 @@ function listing_escape(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function listing_header(string $title, ?int $userId): void
+function listing_header(string $title, ?int $userId, bool $own = false): void
 {
     ?>
 <!doctype html>
@@ -59,6 +59,9 @@ function listing_header(string $title, ?int $userId): void
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= listing_escape($title) ?> | LocalMarket</title>
     <link rel="stylesheet" href="/assets/listings.css">
+    <?php if ($own): ?>
+        <link rel="stylesheet" href="/assets/own-listings.css">
+    <?php endif ?>
     <link rel="icon" href="data:,">
 </head>
 <body>

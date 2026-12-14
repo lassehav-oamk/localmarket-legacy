@@ -1,0 +1,51 @@
+main { max-width: 48rem; }
+.own-heading, .actions, article form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.own-heading { justify-content: space-between; margin-bottom: 1.5rem; }
+.own-heading h1 { margin: 0; }
+.own-heading a {
+    padding: .7rem 1rem;
+    color: white;
+    background: #096552;
+    border-radius: .5rem;
+    text-decoration: none;
+}
+.own-heading a:hover { background: #074c40; }
+article {
+    display: block;
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+}
+article strong { margin: .25rem 0 0; }
+.actions { border-top: 1px solid #dcded4; margin-top: .75rem; padding-top: .75rem; }
+summary { color: #8b3c05; cursor: pointer; font-weight: 650; }
+details[open] { width: 100%; }
+details p { margin: .5rem 0; }
+article form { padding: 0; border: 0; box-shadow: none; gap: .5rem; }
+article button { width: auto; padding: 0 1rem; }
+button[value="withdrawn"] { background: white; color: #8b3c05; border: 1px solid currentColor; }
+button[value="withdrawn"]:hover { background: #fff4ea; }
+
+.editor { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.editor label, .editor button { grid-column: span 1; }
+.editor .wide { grid-column: 1 / -1; }
+textarea {
+    display: block;
+    margin-top: .35rem;
+    width: 100%;
+    padding: .7rem;
+    border: 1px solid #81948e;
+    border-radius: .5rem;
+    resize: vertical;
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: inherit;
+}
+@media (max-width: 34rem) {
+    .editor { grid-template-columns: 1fr; }
+    .editor a { text-align: center; }
+    article button { width: 100%; }
+}
