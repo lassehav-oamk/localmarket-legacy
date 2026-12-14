@@ -34,7 +34,7 @@ Alusta uuden paikallisen ympäristön tietokanta kerran, kun kontti on käynniss
 docker compose -f infrastructure/compose.yaml exec --user root app /opt/localmarket/infrastructure/provision-db.sh
 ```
 
-Jos haluat kokeilla hakua esimerkki-ilmoituksilla, lataa esimerkkitiedot heti alustuksen jälkeen ennen ensimmäisen käyttäjätilin luomista. Komento toimii vain tyhjässä tietokannassa.
+Lataa esimerkkitiedot heti alustuksen jälkeen ennen ensimmäisen käyttäjätilin luomista. Komento toimii vain tyhjässä tietokannassa. Se lisää myös ilmoitusten luomiseen tarvittavat kaupungit ja tuoteryhmät.
 
 ```sh
 docker compose -f infrastructure/compose.yaml exec -T --user postgres app sh -c 'php /opt/localmarket/database/seed.php 42 small 2026-01-01T00:00:00Z | psql -X -v ON_ERROR_STOP=1 -d localmarket'
@@ -45,6 +45,10 @@ Voit selata ilmoituksia kirjautumatta osoitteessa <http://127.0.0.1:8080/index.p
 ## Käyttäjätilit
 
 Avaa <http://127.0.0.1:8080/register.php> ja luo kokeilua varten tili keksityillä tiedoilla. Käytä erillistä testisalasanaa. Kirjaudu sisään osoitteessa <http://127.0.0.1:8080/login.php>. Omassa profiilissa näet tilisi tiedot ja voit kirjautua ulos. Istunto vanhenee 30 minuutin käyttämättömyyden jälkeen. Viisi epäonnistunutta kirjautumista samasta IP-osoitteesta samalle tilille rajoittaa uusia yrityksiä viiden minuutin ajan.
+
+## Omat ilmoitukset
+
+Valitse profiilissa **Omat ilmoitukset**. Voit luoda ilmoituksen ja muokata sitä niin kauan kuin se on myynnissä. Anna hinta euroina, esimerkiksi `12,50`. Kun merkitset ilmoituksen myydyksi tai poistat sen myynnistä, se jää omalle listallesi, mutta ei enää näy muille. Suljettua ilmoitusta ei voi avata uudelleen.
 
 ## Pysäytys ja tiedot
 
