@@ -23,9 +23,11 @@ RUN a2disconf other-vhosts-access-log \
 
 COPY public/ /var/www/localmarket/public/
 COPY src/ /var/www/localmarket/src/
+COPY database/ /opt/localmarket/database/
+COPY infrastructure/provision-db.sh /opt/localmarket/infrastructure/provision-db.sh
 COPY infrastructure/supervisord.conf /etc/supervisor/conf.d/localmarket.conf
 COPY infrastructure/container-start.sh /usr/local/bin/localmarket-start
-RUN chmod 0755 /usr/local/bin/localmarket-start
+RUN chmod 0755 /usr/local/bin/localmarket-start /opt/localmarket/infrastructure/provision-db.sh
 
 EXPOSE 80
 HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --retries=3 \
