@@ -26,6 +26,16 @@ docker compose -f infrastructure/compose.yaml ps
 
 Kontin terveystarkistuksen pitäisi näyttää tilaksi `healthy`. Tarkista myös osoite <http://127.0.0.1:8080/health.php>; sen vastaus on `{"ok":true}`. Jos valitsit toisen portin, käytä sitä osoitteessa. Palvelin kuuntelee vain paikallisessa osoitteessa. Apache, PHP ja PostgreSQL toimivat samassa kontissa, jolle on asetettu kahden suorittimen ja 768 MiB:n muistiraja.
 
+## Käyttäjätilit
+
+Alusta uuden paikallisen ympäristön tietokanta kerran, kun kontti on käynnissä ja terveystarkistus on onnistunut.
+
+```sh
+docker compose -f infrastructure/compose.yaml exec --user root app /opt/localmarket/infrastructure/provision-db.sh
+```
+
+Avaa <http://127.0.0.1:8080/register.php> ja luo kokeilua varten tili keksityillä tiedoilla. Käytä erillistä testisalasanaa. Kirjaudu sisään osoitteessa <http://127.0.0.1:8080/login.php>. Omassa profiilissa näet tilisi tiedot ja voit kirjautua ulos. Istunto vanhenee 30 minuutin käyttämättömyyden jälkeen. Viisi epäonnistunutta kirjautumista samasta IP-osoitteesta samalle tilille rajoittaa uusia yrityksiä viiden minuutin ajan.
+
 ## Pysäytys ja tiedot
 
 Säilytä samat ympäristömuuttujat ja pysäytä kontti komennolla:
