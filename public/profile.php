@@ -27,6 +27,7 @@ account_header('Oma profiili');
     <dd><?= account_escape($user['email']) ?></dd>
 </dl>
 <p><a href="/my-listings.php">Omat ilmoitukset</a></p>
+<p><a href="/favorites.php">Suosikit</a></p>
 <form method="post" action="/actions/logout.php">
     <input type="hidden" name="csrf_token" value="<?= $token ?>">
     <button type="submit">Kirjaudu ulos</button>

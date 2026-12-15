@@ -110,6 +110,39 @@ dl {
 dd { margin: 0; font-weight: 600; }
 .description { white-space: pre-wrap; margin-top: .5rem; color: inherit; }
 
+.favorites {
+    max-width: 48rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.favorites li, .favorite-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.favorites li {
+    justify-content: space-between;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    background: white;
+    border: 1px solid #dcded4;
+    border-radius: 1rem;
+}
+.favorites p { margin: .35rem 0; }
+.favorites strong { margin: 0; }
+.favorite-actions { margin-top: 1.5rem; }
+.favorite-form {
+    display: block;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+.favorite-form button { margin: 0; padding: 0 1rem; }
+.favorites button { background: white; color: #096552; border: 1px solid currentColor; }
+.favorites button:hover { background: #edf5f1; }
+
 @media (max-width: 57rem) {
     form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding: 1rem; }
     form label { grid-column: span 1; }

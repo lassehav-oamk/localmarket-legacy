@@ -50,6 +50,12 @@ Avaa <http://127.0.0.1:8080/register.php> ja luo kokeilua varten tili keksityill
 
 Valitse profiilissa **Omat ilmoitukset**. Voit luoda ilmoituksen ja muokata sitä niin kauan kuin se on myynnissä. Anna hinta euroina, esimerkiksi `12,50`. Kun merkitset ilmoituksen myydyksi tai poistat sen myynnistä, se jää omalle listallesi, mutta ei enää näy muille. Suljettua ilmoitusta ei voi avata uudelleen.
 
+## Suosikit ja katseluhistoria
+
+Kun olet kirjautunut sisään, voit lisätä ilmoituksen suosikkeihin sen omalla sivulla. Löydät listan profiilisi **Suosikit**-linkistä. Voit poistaa suosikin joko listalta tai ilmoituksen sivulta. Myydyt ja myynnistä poistetut ilmoitukset eivät näy suosikeissa.
+
+Jokainen myynnissä olevan ilmoituksen avaaminen kirjautuneena tallentaa katselukerran tilillesi. Tämä koskee myös sivun päivittämistä. Ilman kirjautumista katseluhistoriaa ei tallenneta.
+
 ## Pysäytys ja tiedot
 
 Säilytä samat ympäristömuuttujat ja pysäytä kontti komennolla:

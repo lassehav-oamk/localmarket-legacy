@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/listings/views.php';
 require_once __DIR__ . '/../src/activity/history.php';
+require_once __DIR__ . '/../src/activity/favorites.php';
 $userId = listing_start('/listing.php');
 $id = $_GET['id'] ?? '';
 if (!is_string($id) || !ctype_digit($id) || !filter_var($id, FILTER_VALIDATE_INT)) {
@@ -21,6 +22,8 @@ if (!$listing) {
     listing_error(404, 'Ilmoitusta ei löytynyt.');
 }
 $photo = listing_photo($db, (int) $id);
+$saved = $userId !== null && diagnostics_query($db,
+    'SELECT 1 FROM favorites WHERE user_id = ? AND listing_id = ?', [$userId, $id])->fetchColumn();
 record_listing_view($db, $userId, (int) $id);
 
 listing_header($listing['title'], $userId);
@@ -43,6 +46,12 @@ listing_header($listing['title'], $userId);
         </dl>
         <h2>Kuvaus</h2>
         <p class="description"><?= listing_escape($listing['description']) ?></p>
+        <?php if ($userId !== null): ?>
+            <div class="favorite-actions">
+                <?php favorite_form((int) $id, $saved); ?>
+                <a href="/favorites.php">Suosikit</a>
+            </div>
+        <?php endif ?>
     </div>
 </article>
 </main>
