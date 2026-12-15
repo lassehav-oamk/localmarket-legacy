@@ -10,7 +10,7 @@ const LISTING_CONDITIONS = [
 
 function listing_start(string $route): ?int
 {
-    $json = $route === '/ajax/search.php' || $route === '/ajax/favorites.php';
+    $json = str_starts_with($route, '/ajax/');
     set_exception_handler(static function (Throwable $error) use ($json): void {
         error_log('Listing request failed');
         listing_error(500, 'Palvelu ei ole käytettävissä. Yritä hetken kuluttua uudelleen.', $json);
