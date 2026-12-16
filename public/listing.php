@@ -21,7 +21,8 @@ $listing = diagnostics_query($db, "SELECT l.title, l.description, l.price_cents,
 if (!$listing) {
     listing_error(404, 'Ilmoitusta ei löytynyt.');
 }
-$photo = listing_photo($db, (int) $id);
+$photos = listing_photos($db, (int) $id);
+$photo = $photos[0] ?? localmarket_sample_image((int) $id);
 $saved = $userId !== null && diagnostics_query($db,
     'SELECT 1 FROM favorites WHERE user_id = ? AND listing_id = ?', [$userId, $id])->fetchColumn();
 record_listing_view($db, $userId, (int) $id);
@@ -30,10 +31,22 @@ listing_header($listing['title'], $userId);
 ?>
 <a class="back" href="/index.php">← Kaikki ilmoitukset</a>
 <article>
-    <a class="photo" href="<?= listing_escape($photo) ?>">
-        <img src="<?= listing_escape(listing_preview($photo, 800)) ?>" alt="<?= listing_escape($listing['title']) ?>">
-        <span>Avaa täysikokoinen kuva</span>
-    </a>
+    <div>
+        <a class="photo" href="<?= listing_escape(listing_photo_url($photo, 1920)) ?>">
+            <img src="<?= listing_escape(listing_photo_url($photo, 800)) ?>" alt="<?= listing_escape($listing['title']) ?>">
+            <span>Avaa täysikokoinen kuva</span>
+        </a>
+        <?php if (count($photos) > 1): ?>
+            <div class="photo-strip">
+                <?php foreach (array_slice($photos, 1) as $index => $extra): ?>
+                    <a href="<?= listing_escape(listing_photo_url($extra, 1920)) ?>">
+                        <img src="<?= listing_escape(listing_photo_url($extra, 200)) ?>" loading="lazy"
+                            alt="Avaa kuva <?= $index + 2 ?>">
+                    </a>
+                <?php endforeach ?>
+            </div>
+        <?php endif ?>
+    </div>
     <div class="info">
         <p><?= listing_escape($listing['category']) ?></p>
         <h1><?= listing_escape($listing['title']) ?></h1>

@@ -57,7 +57,7 @@ function diagnostics_format_event(array $fields): string
         '/ajax/search.php', '/ajax/recommendations.php', '/ajax/favorites.php',
         '/actions/login.php', '/actions/register.php', '/actions/logout.php',
         '/actions/save-listing.php', '/actions/change-status.php', '/actions/favorite.php',
-        '/actions/upload-image.php',
+        '/actions/upload-image.php', '/image.php',
     ];
     $event = [];
 

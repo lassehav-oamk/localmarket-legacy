@@ -93,7 +93,10 @@ strong { display: block; margin-bottom: .6rem; color: #096552; font-size: 1.25re
 
 .back { display: inline-block; margin-bottom: 1.5rem; }
 article { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; align-items: start; }
-.photo { text-align: center; }
+.photo { display: block; text-align: center; }
+.photo img { object-fit: contain; }
+.photo-strip { display: flex; flex-wrap: wrap; gap: .75rem; padding: 1rem; }
+.photo-strip img { width: 5rem; border-radius: .5rem; }
 .photo:focus-visible { outline-offset: -3px; }
 .photo span { display: block; padding: 1rem; text-decoration: underline; }
 .info { padding: clamp(1.25rem, 4vw, 3rem); }

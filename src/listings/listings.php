@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../diagnostics/diagnostics.php';
 require_once __DIR__ . '/../sample_images.php';
+require_once __DIR__ . '/../images/files.php';
 require_once __DIR__ . '/search_logic.php';
 
 function listing_filters(array $input): array
@@ -36,19 +37,33 @@ function listing_filters(array $input): array
     return $filters;
 }
 
-function listing_photo(PDO $db, int $id): string
+function listing_photos(PDO $db, int $id, bool $firstOnly = false): array
 {
-    $key = diagnostics_query($db,
-        'SELECT relative_key FROM images WHERE listing_id = ? ORDER BY position LIMIT 1', [$id])->fetchColumn();
-    if (is_string($key) && preg_match('~\Aassets/sample-images/[a-z-]+\.png\z~', $key)
-        && is_file(__DIR__ . '/../../public/' . $key)) {
-        return '/' . $key;
+    $sql = 'SELECT relative_key FROM images WHERE listing_id = ? ORDER BY position';
+    if ($firstOnly) {
+        $sql .= ' LIMIT 1';
     }
-    return localmarket_sample_image($id);
+    $photos = [];
+    foreach (diagnostics_query($db, $sql, [$id]) as $row) {
+        $key = $row['relative_key'];
+        if (is_image_key($key)) {
+            $photos[] = $key;
+        } elseif (preg_match('~\Aassets/sample-images/[a-z-]+\.png\z~', $key)
+            && is_file(__DIR__ . '/../../public/' . $key)) {
+            $photos[] = '/' . $key;
+        }
+    }
+    return $photos;
 }
 
-function listing_preview(string $photo, int $size): string
+function listing_photo_url(string $photo, int $size): string
 {
+    if (is_image_key($photo)) {
+        return '/image.php?key=' . $photo . '&size=' . $size;
+    }
+    if ($size === 1920) {
+        return $photo;
+    }
     return '/assets/previews/' . basename($photo, '.png') . '-' . $size . '.jpg';
 }
 
@@ -74,7 +89,8 @@ function search_listings(PDO $db, array $filters): array
     foreach ($matches as $row) {
         unset($row['latitude'], $row['longitude']);
         $row['created_at'] = gmdate('c', strtotime($row['created_at']));
-        $row['thumbnail'] = listing_preview(listing_photo($db, $row['id']), 200);
+        $photo = listing_photos($db, $row['id'], true)[0] ?? localmarket_sample_image($row['id']);
+        $row['thumbnail'] = listing_photo_url($photo, 200);
         $items[] = $row;
     }
     return $items;

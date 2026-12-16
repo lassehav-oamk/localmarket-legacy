@@ -26,6 +26,7 @@ listing_header('Omat ilmoitukset', $userId, true);
         <?php if ($listing['status'] === 'active'): ?>
             <div class="actions">
                 <a href="/edit-listing.php?id=<?= $listing['id'] ?>">Muokkaa</a>
+                <a href="/edit-listing.php?id=<?= $listing['id'] ?>#kuvat">Lisää kuva</a>
                 <a href="/listing.php?id=<?= $listing['id'] ?>">Näytä ilmoitus</a>
                 <details>
                     <summary>Sulje ilmoitus</summary>

@@ -50,6 +50,12 @@ Avaa <http://127.0.0.1:8080/register.php> ja luo kokeilua varten tili keksityill
 
 Valitse profiilissa **Omat ilmoitukset**. Voit luoda ilmoituksen ja muokata sitä niin kauan kuin se on myynnissä. Anna hinta euroina, esimerkiksi `12,50`. Kun merkitset ilmoituksen myydyksi tai poistat sen myynnistä, se jää omalle listallesi, mutta ei enää näy muille. Suljettua ilmoitusta ei voi avata uudelleen.
 
+### Kuvien lisääminen
+
+Valitse julkaistun ilmoituksen kohdalla **Lisää kuva**. Tallenna mahdolliset tekstimuutokset ensin. Voit lisätä yhden JPEG- tai PNG-kuvan kerrallaan. Tiedoston enimmäiskoko on 8 MiB ja kuvassa saa olla enintään 12 miljoonaa pikseliä. Kumpikin sivu saa olla enintään 65 535 pikseliä pitkä. Käytä kuvatyyppiä vastaavaa tiedostopäätettä (.jpg, .jpeg tai .png).
+
+Ensimmäinen kuva näkyy hakutuloksissa. Ilmoituksen sivulta voit avata kaikki kuvat. Sovellus tallentaa kuvasta kolme JPEG-versiota ilman alkuperäisiä metatietoja. Suurimman version pidempi sivu on enintään 1 920 pikseliä. Alkuperäistä tiedostoa ei säilytetä.
+
 ## Suosikit ja katseluhistoria
 
 Kun olet kirjautunut sisään, voit lisätä ilmoituksen suosikkeihin sen omalla sivulla. Löydät listan profiilisi **Suosikit**-linkistä. Voit poistaa suosikin joko listalta tai ilmoituksen sivulta. Myydyt ja myynnistä poistetut ilmoitukset eivät näy suosikeissa.
