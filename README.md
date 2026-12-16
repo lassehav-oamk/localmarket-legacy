@@ -62,6 +62,10 @@ Kun olet kirjautunut sisään, voit lisätä ilmoituksen suosikkeihin sen omalla
 
 Jokainen myynnissä olevan ilmoituksen avaaminen kirjautuneena tallentaa katselukerran tilillesi. Tämä koskee myös sivun päivittämistä. Ilman kirjautumista katseluhistoriaa ei tallenneta.
 
+## Suositukset
+
+Kirjaudu sisään ja valitse **Suositukset** valikosta tai omasta profiilistasi. Näet enintään 20 muiden käyttäjien ilmoitusta. Voit avata ilmoituksen valitsemalla sen otsikon. Kun selaat ilmoituksia tai lisäät suosikkeja, suositusten järjestys voi muuttua seuraavan kerran, kun avaat sivun.
+
 ## Pysäytys ja tiedot
 
 Säilytä samat ympäristömuuttujat ja pysäytä kontti komennolla:

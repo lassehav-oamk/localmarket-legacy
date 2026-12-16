@@ -78,6 +78,11 @@ function listing_header(string $title, ?int $userId, bool $own = false): void
             <a href="/login.php">Kirjaudu sisään</a>
         <?php else: ?>
             <a href="/profile.php">Oma profiili</a>
+            <div class="listing-links">
+                <a href="/my-listings.php">Omat ilmoitukset</a>
+                <a href="/favorites.php">Suosikit</a>
+                <a href="/recommendations.php">Suositukset</a>
+            </div>
         <?php endif ?>
     </nav>
 </header>

@@ -27,6 +27,7 @@ function account_header(string $title): void
     LocalMarket
 </header>
 <main>
+    <a class="back" href="/index.php">← Kaikki ilmoitukset</a>
     <h1><?= account_escape($title) ?></h1>
     <?php
 }

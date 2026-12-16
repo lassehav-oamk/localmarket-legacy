@@ -26,8 +26,11 @@ account_header('Oma profiili');
     <dt>Sähköposti</dt>
     <dd><?= account_escape($user['email']) ?></dd>
 </dl>
-<p><a href="/my-listings.php">Omat ilmoitukset</a></p>
-<p><a href="/favorites.php">Suosikit</a></p>
+<nav class="profile-links" aria-label="Omat sivut">
+    <a href="/my-listings.php">Omat ilmoitukset</a>
+    <a href="/favorites.php">Suosikit</a>
+    <a href="/recommendations.php">Suositukset</a>
+</nav>
 <form method="post" action="/actions/logout.php">
     <input type="hidden" name="csrf_token" value="<?= $token ?>">
     <button type="submit">Kirjaudu ulos</button>

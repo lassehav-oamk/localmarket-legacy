@@ -53,7 +53,7 @@ function diagnostics_format_event(array $fields): string
     $timings = ['db_elapsed_ms', 'compute_elapsed_ms', 'image_elapsed_ms'];
     $endpoints = [
         '/health.php', '/index.php', '/listing.php', '/login.php', '/register.php',
-        '/profile.php', '/my-listings.php', '/edit-listing.php', '/favorites.php',
+        '/profile.php', '/my-listings.php', '/edit-listing.php', '/favorites.php', '/recommendations.php',
         '/ajax/search.php', '/ajax/recommendations.php', '/ajax/favorites.php',
         '/actions/login.php', '/actions/register.php', '/actions/logout.php',
         '/actions/save-listing.php', '/actions/change-status.php', '/actions/favorite.php',
