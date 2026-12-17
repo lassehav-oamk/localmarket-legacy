@@ -2,6 +2,10 @@
 
 Paikallinen käytettyjen tavaroiden markkinapaikka. Sovellus on vielä kehitysvaiheessa.
 
+Voit käyttää alla olevia Docker Compose -komentoja tai seurata [Make-ohjetta](docs/local.md), joka kattaa myös esimerkkiaineistot, varmuuskopioinnin ja palautuksen. Aloita tyhjällä tietokannalla ja tee alustus vain kerran.
+
+[Ubuntu-palvelimen asennusohje](docs/native.md) käsittelee HTTPS-asetukset, tietojen säilytyksen ja palautuksen. Yhteisellä palvelimella rekisteröityminen on oletuksena suljettu.
+
 ## Paikallinen käynnistys
 
 Tarvitset Dockerin, joka käyttää Linux-kontteja, sekä Docker Compose -lisäosan. Kuvan ensimmäinen rakentaminen tarvitsee verkkoyhteyden pakettien lataamiseen. Suorita seuraavat komennot tämän hakemiston juuresta. Valitse yksilöllinen projektinimi ja vapaa paikallinen portti, jos esimerkin arvot ovat jo käytössä.
