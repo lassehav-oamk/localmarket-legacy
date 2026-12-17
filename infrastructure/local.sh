@@ -89,7 +89,8 @@ SQL
         scratch=localmarket_verify_$$
         pg createdb -T template0 -O localmarket_owner "$scratch"
         trap 'pg dropdb "$scratch"' EXIT
-        pg pg_restore --single-transaction --no-owner --no-acl --role=localmarket_owner -d "$scratch" < runtime/localmarket.dump
+        # The dump recreates public, which template0 already supplies.
+        pg pg_restore --clean --if-exists --single-transaction --no-owner --no-acl --role=localmarket_owner -d "$scratch" < runtime/localmarket.dump
         pg sh -c "$verify" verify "$scratch" < runtime/uploads.tar
         ;;
     *) fail 'Unknown command.' ;;
