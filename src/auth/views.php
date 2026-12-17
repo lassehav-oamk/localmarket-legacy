@@ -79,7 +79,7 @@ function account_form(bool $register): void
     </form>
     <?php if ($register): ?>
         <p class="switch">Onko sinulla jo tili? <a href="/login.php">Kirjaudu sisään</a></p>
-    <?php else: ?>
+    <?php elseif (getenv('LOCALMARKET_REGISTRATION') !== 'closed'): ?>
         <p class="switch">Uusi käyttäjä? <a href="/register.php">Luo tili</a></p>
     <?php endif ?>
     <?php
