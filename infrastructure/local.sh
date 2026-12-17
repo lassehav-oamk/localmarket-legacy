@@ -79,7 +79,8 @@ SQL
     export-db)
         mkdir -p runtime
         stage=$(mktemp -d runtime/export.XXXXXXXX)
-        pg pg_dump --format=custom --schema=public --no-owner --no-acl localmarket > "$stage/localmarket.dump"
+        # A data-only dump orders tables for a restore with foreign keys enabled.
+        pg pg_dump --data-only --format=custom --schema=public --no-owner --no-acl localmarket > "$stage/localmarket.dump"
         docker exec --user www-data "$container" tar -C /var/lib/localmarket/uploads -cf - . > "$stage/uploads.tar"
         mv "$stage/localmarket.dump" "$stage/uploads.tar" runtime/
         rmdir "$stage"
@@ -89,8 +90,8 @@ SQL
         scratch=localmarket_verify_$$
         pg createdb -T template0 -O localmarket_owner "$scratch"
         trap 'pg dropdb "$scratch"' EXIT
-        # The dump recreates public, which template0 already supplies.
-        pg pg_restore --clean --if-exists --single-transaction --no-owner --no-acl --role=localmarket_owner -d "$scratch" < runtime/localmarket.dump
+        pg psql -X -v ON_ERROR_STOP=1 -d "$scratch" -c 'SET ROLE localmarket_owner' -f /opt/localmarket/database/schema.sql
+        pg pg_restore --data-only --single-transaction --no-owner --no-acl --role=localmarket_owner -d "$scratch" < runtime/localmarket.dump
         pg sh -c "$verify" verify "$scratch" < runtime/uploads.tar
         ;;
     *) fail 'Unknown command.' ;;

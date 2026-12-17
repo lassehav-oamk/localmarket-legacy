@@ -132,15 +132,17 @@ uudelleen ja tarkista, että sama ilmoitus ja sen kuva avautuvat edelleen.
 
 Keskeytä kaikki kirjoitukset varmistuksen ajaksi. Kirjaa alempana olevan
 SQL-tarkistuksen tulokset ennen Apachen käynnistämistä. Käytä luotettua
-ylläpitotiliä ja levyä, jolle vain ylläpito pääsee. Tallenna myös käytetty
-julkaisuversio. Varmistus sisältää käyttäjätietoja ja salasanatiivisteitä.
+ylläpitotiliä ja levyä, jolle vain ylläpito pääsee. Säilytä käytetty julkaisu
+ja sen `database/schema.sql`. Valitse `--data-only` jo varmistusvaiheessa,
+jotta PostgreSQL järjestää taulujen tiedot viiteavainten mukaiseen latausjärjestykseen.
+Varmistus sisältää käyttäjätietoja ja salasanatiivisteitä.
 Pidä se salattuna ja erillään lähdekoodista. Älä jaa sitä esimerkkiaineistona.
 
 ```bash
 umask 077
 backup=$(mktemp -d "$HOME/localmarket.XXXXXXXX")
 sudo systemctl stop apache2
-sudo -u postgres pg_dump -Fc --schema=public --no-owner --no-acl localmarket > "$backup/localmarket.dump"
+sudo -u postgres pg_dump -Fc --data-only --schema=public --no-owner --no-acl localmarket > "$backup/localmarket.dump"
 sudo -u www-data tar -C /var/lib/localmarket/uploads -cf - . > "$backup/uploads.tar"
 # Record the row counts below before resuming writes.
 sudo systemctl start apache2
