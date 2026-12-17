@@ -66,15 +66,17 @@ make verify-restore
 ```
 
 Vienti korvaa tiedostot `runtime/localmarket.dump` (PostgreSQL 16,
-public-skeema ja sen tiedot) ja `runtime/uploads.tar` (ladatut kuvat).
-Säilytä molemmat yhdessä suojatussa paikassa projektin ulkopuolella.
+vain public-skeeman tiedot) ja `runtime/uploads.tar` (ladatut kuvat).
+Säilytä molemmat sekä saman sovellusversion `database/schema.sql`
+yhdessä suojatussa paikassa projektin ulkopuolella.
 Roolit, testimerkintä ja istunnot jäävät pois. Esimerkkikuvat sisältyvät
 sovellukseen. Kopio voi sisältää tilitietoja ja salasanojen tiivisteitä.
 Jaa vain puhtaasta esimerkkiaineistosta uudessa projektissa ennen käyttöä
 tehtyjä kopioita. Älä lisää varmuuskopioita versionhallintaan.
 
 Palauta vain itse tuottamiasi luotettavia kopioita. Palautustarkistus luo
-konttiin väliaikaisen tietokannan, palauttaa rakenteen ja tiedot, tulostaa
+konttiin väliaikaisen tietokannan, luo taulut kontin `database/schema.sql`
+-tiedostosta ja palauttaa tiedot viiteavainten ollessa käytössä. Se tulostaa
 rivimäärät ja tarkistaa ladattujen kuvien kolmen version olemassaolon
 erillisessä hakemistossa. Vertaa määriä alkuperäiseen aineistoon.
 Tarkistuksen lopuksi väliaikainen kanta ja hakemisto poistetaan.
